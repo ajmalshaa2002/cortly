@@ -1,0 +1,267 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #3d991e;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1em 2em;
+  background-color: #24770b;
+  position: relative;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.5em;
+}
+
+
+.hamburger {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: white;
+ 
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.nav-links li {
+  margin: 0.3em 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+}
+.nav-links a:hover {
+    background-color: #3d991e;
+}
+
+.signup {
+  background-color: rgba(255, 255, 255, 0.452);
+    
+  color:#3d991e ;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login {
+  background-color: rgba(255, 255, 255, 0.452);
+  color: #3d991e;
+  border: none;
+ 
+  padding: 6px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+.main-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: calc(100vh - 80px);
+  padding: 1em;
+}
+
+.overlay-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(90deg, rgba(255,255,255,0.05) 3px, transparent 3px),
+    linear-gradient(rgba(255,255,255,0.05) 3px, transparent 3px);
+  background-size: 50px 50px;
+  z-index: 0;
+}
+
+
+
+.center-box {
+  z-index: 1;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 2em;
+  border-radius: 10px;
+  backdrop-filter: blur(5px);
+  max-width: 400px;
+  width: 100%;
+  z-index: 1;
+}
+
+.instruction {
+  font-size: 1em;
+  margin-bottom: 0.5em;
+}
+
+.center-box h1 {
+  margin-bottom: 1em;
+  font-size: 1.8rem;
+}
+
+.role-btn {
+  display: block;
+  margin: 10px auto;
+  padding: 12px 20px;
+  font-size: 1em;
+  background-color: white;
+  color: #6acf49;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+}
+
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+    margin-left: auto;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #5bb73e;
+    width: 100%;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: 1em 2em;
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .center-box {
+    margin-top: 2em;
+    padding: 1.5em;
+  }
+
+  .center-box h1 {
+    font-size: 1.5rem;
+  }
+
+  
+  
+}
+.overlay-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+
+.cork, .dumb {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  opacity: 0.2;
+}
+
+
+.move-up {
+  top: 80%;
+  left: 10%;
+  animation: moveUp 10s linear infinite;
+}
+.move-down {
+  top: 10%;
+  left: 40%;
+  animation: moveDown 12s linear infinite;
+}
+.move-left {
+  top: 50%;
+  left: 90%;
+  animation: moveLeft 14s linear infinite;
+}
+.move-right {
+  top: 70%;
+  left: 5%;
+  animation: moveRight 16s linear infinite;
+}
+
+@keyframes moveUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-120vh); }
+}
+
+@keyframes moveDown {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(120vh); }
+}
+
+@keyframes moveLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-120vw); }
+}
+
+@keyframes moveRight {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(120vw); }
+}
+
+
+.dumb:nth-child(5) {
+  top: 30%;
+  left: 20%;
+  animation: floatUpDown 6s ease-in-out infinite;
+}
+.dumb:nth-child(6) {
+  top: 60%;
+  left: 60%;
+  animation: floatUpDown 8s ease-in-out infinite;
+}
+.dumb:nth-child(7) {
+  top: 40%;
+  left: 80%;
+  animation: rotateSlow 10s linear infinite;
+}
+.dumb:nth-child(8) {
+  top: 20%;
+  left: 35%;
+  animation: rotateSlow 12s linear infinite;
+}
+.dumb:nth-child(9) {
+  top: 75%;
+  left: 25%;
+  animation: floatUpDown 7s ease-in-out infinite;
+}
+
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes rotateSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
